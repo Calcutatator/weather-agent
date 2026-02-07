@@ -1,10 +1,13 @@
+console.log('Initializing weather-agent...');
+
 import { app } from './lib/agent';
 
-const port = process.env.PORT ? parseInt(process.env.PORT) : 3000;
+const port = Number(process.env.PORT ?? 3000);
 
-console.log(`Starting agent server on port ${port}...`);
+console.log(`weather-agent running on port ${port}`);
 
 export default {
   port,
+  hostname: '0.0.0.0',
   fetch: app.fetch,
 };
